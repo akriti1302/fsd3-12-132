@@ -1,9 +1,14 @@
 import http from "http";
 
 const server = http.createServer((req, res)=>{
-    if(req.url=="/")
-        res.end("<h1>Home page</h1>");
-    else if (req.url==='/product'){
+    if(req.url=="/"){
+    res.write("<h1>Home page</h1>");
+    res.end(`
+        <a href='/product'>Product</a>
+        <a href='/contact'>Contact Us</a>
+    `);
+
+}   else if (req.url==="/product"){
        res.write(`
     <h1>iphone XL</h1>
     <h2>price:90000</h2>
@@ -21,4 +26,4 @@ const server = http.createServer((req, res)=>{
             `);
        }
 });
-server.listen(3000,()=>console.log("server runs in 3000..."));
+server.listen(3000,()=>console.log("prg5 runs in 3000..."));
